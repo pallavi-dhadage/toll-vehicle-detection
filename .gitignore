@@ -1,78 +1,27 @@
 # Python
 __pycache__/
 *.py[cod]
-*.so
-.Python
+*$py.class
+.venv/
 venv/
-env/
-ENV/
-.venv
+.pytest_cache/
+.coverage
+htmlcov/
 
-# Database
-*.db
-*.sqlite
-*.sql
+# Environment & Local Data
+.env
+data/
+weights/*.pt
+!weights/.gitkeep
+!data/.gitkeep
 
-# Models (keep only yolov8n.pt)
-*.pt
-!models/yolov8n.pt
+# Frontend
+frontend/node_modules/
+frontend/build/
+frontend/.env.local
 
-# Backups
-*.tar
-*.gz
-*.zip
-*.bak
-*backup*
-
-# IDE
+# IDE & OS
 .vscode/
 .idea/
-*.swp
-*.swo
-
-# Logs
-*.log
-logs/
-runs/
-
-# Uploads
-uploads/
-temp/
-
-# Environment
-.env
-.env.local
-
-# Reports
-*.xlsx
-*.xls
-
-# OS
-.DS_Store
-Thumbs.db
-
-# Temporary files
-*.tmp
-*.temp
-test_*.jpg
-*.jpeg
-*.png
-bus.jpg
-dataset/
-node_modules/
-frontend-react/node_modules/
-frontend-react/build/
-
-# React frontend
-frontend-react/node_modules/
-frontend-react/build/
-frontend-react/.env
-frontend-react/package-lock.json
-
-# Backup directories
-frontend-old-backup/
-*.backup
-
-# OS files
 .DS_Store
 Thumbs.db

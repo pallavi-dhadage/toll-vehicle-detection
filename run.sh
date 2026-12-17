@@ -1,28 +1,28 @@
-#!/bin/bash
-echo "🚗 Starting TollPlaza AI System..."
+#!/usr/bin/env bash
+set -euo pipefail
 
-# Activate virtual environment
-source venv/bin/activate
+if [ ! -f ".env" ]; then
+  echo "Creating .env from .env.example (development defaults)..."
+  cp .env.example .env
+fi
 
-# Start backend
-echo "Starting backend server..."
-python app/main.py &
+if [ -d ".venv" ]; then
+  # shellcheck disable=SC1091
+  source .venv/bin/activate
+fi
 
-# Wait for backend
-sleep 3
+echo "Running database migrations..."
+alembic upgrade head
 
-# Start frontend
-echo "Starting frontend server..."
-cd frontend
-python3 -m http.server 3000 &
-cd ..
+echo "Starting FastAPI backend on http://localhost:8000 ..."
+uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+BACKEND_PID=$!
 
-echo ""
-echo "✅ System Running!"
-echo "📍 Frontend: http://localhost:3000"
-echo "📍 Backend: http://localhost:8000"
-echo "📍 API Docs: http://localhost:8000/docs"
-echo ""
-echo "Press Ctrl+C to stop all services"
+cleanup() {
+  echo "Stopping services..."
+  kill "$BACKEND_PID" 2>/dev/null || true
+}
+trap cleanup EXIT INT TERM
 
-wait
+echo "Starting React frontend on http://localhost:3000 ..."
+(cd frontend && npm run dev)
